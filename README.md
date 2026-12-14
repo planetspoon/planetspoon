@@ -1,6 +1,6 @@
 # Planetspoon
 
-생활 계산기와 Notezi의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
+생활 계산기, Notezi와 간편메모(SimpleNote)의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
 
 ## 페이지
 
@@ -11,6 +11,7 @@
 | 홈페이지 | https://planetspoon.github.io/planetspoon/ | `docs/index.html` |
 | 생활 계산기 | https://planetspoon.github.io/planetspoon/calcmate/privacy/ | `docs/calcmate/privacy/index.html` |
 | Notezi | https://planetspoon.github.io/planetspoon/notezi/privacy/ | `docs/notezi/privacy/index.html` |
+| 간편메모(SimpleNote) | https://planetspoon.github.io/planetspoon/simplenote/privacy/ | `docs/simplenote/privacy/index.html` |
 
 운영자명은 Planetspoon, 문의 이메일은 `planetspoon.support@gmail.com`입니다. 스타일과 아이콘은 `docs/assets/`에서 관리합니다. 모든 내부 경로는 상대 경로이므로 사용자 사이트나 프로젝트 사이트에서 별도의 경로 설정 없이 동작합니다.
 
@@ -34,7 +35,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 2. **Build and deployment → Source → GitHub Actions**를 선택합니다. GitHub Free를 사용하는 경우 저장소가 공개 상태여야 합니다.
 3. 변경 사항을 직접 커밋하고 `release` 브랜치에 push합니다. **Settings → Environments → github-pages**에 배포 브랜치 제한이 있으면 `release`를 허용합니다.
 4. [Actions](https://github.com/planetspoon/planetspoon/actions)에서 **Deploy GitHub Pages**가 성공했는지 확인합니다. 수동 실행 시 **Run workflow**에서 `release` 브랜치를 선택합니다.
-5. 배포 작업에 표시된 HTTPS 주소에서 홈페이지와 두 정책 페이지를 확인합니다.
+5. 배포 작업에 표시된 HTTPS 주소에서 홈페이지와 세 정책 페이지를 확인합니다.
 
 `.github/workflows/pages.yml`은 GitHub의 공식 정적 사이트 템플릿을 따릅니다. `release`에 push하면 `docs/`만 Pages 아티팩트로 업로드하고 배포합니다. 수동 실행을 포함해 `release` 브랜치에서만 배포 작업을 실행합니다. 저장소 문서와 개발 설정은 배포 대상에 포함하지 않습니다.
 
@@ -47,6 +48,8 @@ Actions를 사용하지 않으려면 워크플로 파일을 삭제하고 Pages�
 배포 성공을 확인한 후 각 앱의 App Store Connect **App Privacy → Privacy Policy URL**에 해당 앱의 정책 URL을 입력합니다. Google Play Console의 개인정보처리방침에도 같은 URL을 사용할 수 있습니다.
 
 앱 안에서도 해당 URL을 열 수 있어야 합니다. 이 저장소는 웹사이트만 관리하며 앱 저장소는 수정하지 않았습니다. 조사 시점에 생활 계산기의 앱 정보 화면에는 정책 설명만 있고 링크 열기 동작이 없었으며, Notezi 설정에도 정책 링크가 없었습니다. 두 앱의 설정 화면에 위 URL을 연결하는 작업이 별도로 필요합니다.
+
+간편메모도 2026년 12월 14일 확인한 `src/features/setting/screens/SettingScreen.tsx`에는 개인정보처리방침 링크가 없습니다. 웹 배포 후 간편메모의 설정과 스토어 등록 정보에 위 `simplenote/privacy/` 주소를 연결해야 합니다.
 
 ## 정책의 근거와 유지보수
 
@@ -69,6 +72,24 @@ Actions를 사용하지 않으려면 워크플로 파일을 삭제하고 Pages�
 
 정보 수집·동기화·광고·분석 기능을 추가하거나 문의 처리 방식이 바뀌면 해당 앱의 HTML 본문과 시행일·최종 수정일을 함께 갱신합니다. 필요한 경우 홈페이지의 요약도 수정합니다.
 
+## 간편메모 정책의 근거
+
+2026년 12월 14일 로컬 `SimpleNote`의 `0bbe478` 커밋(앱 1.6.3, 빌드 16)을 기준으로 작성했습니다. 한국어 표시 이름 ‘간편메모’는 `store-assets/listing/ko.md`를 따르며, 정책 경로는 `simplenote`입니다. 아이콘은 `store-assets/google/app-icon-512.png`를 `docs/assets/simplenote.png`로 복사했습니다.
+
+| 정책 항목 | 확인한 구현 |
+| --- | --- |
+| 메모·사진·설정의 기기 내 저장 | `src/database/models/`, `src/database/index.ts`, `src/redux/store.ts` |
+| 사진 선택·카메라 첨부 | `src/features/edit/screens/EditScreen.tsx`, `ios/Notepad/Info.plist` |
+| 앱 잠금 값 저장·해제 | `src/features/lock/store/LockSlice.ts`, `src/features/lock/screens/LockSettingScreen.tsx`, `src/redux/store.ts` |
+| JSON 백업 항목·50MB 제한 | `src/features/transfer/backup.ts` |
+| 복원 시 기존 메모에 새 사본 추가 | `src/features/transfer/backupRepository.ts`, `src/features/transfer/transferActions.ts` |
+| 파일 선택·저장·임시 사본 정리 | `src/features/transfer/fileAccess.ts` |
+| 텍스트만 공유·TXT 내보내기 | `src/features/edit/components/NoteActionsMenu.tsx`, `src/features/transfer/backup.ts` |
+| 메모·첨부 사진 삭제 | `src/features/edit/store/saveEdit.ts`의 `deleteEdit`, `saveEdit` |
+| 수집·추적 선언과 의존성 | `ios/Notepad/PrivacyInfo.xcprivacy`, `package.json`, `android/app/src/main/AndroidManifest.xml` |
+
+백업은 메모와 사진을 담는 암호화되지 않은 JSON이며, 잠금 PIN·비밀번호와 설정은 포함하지 않습니다. 복원은 기존 메모를 교체하지 않고 새 메모를 추가합니다. 앱에는 휴지통이 없고, 앱 잠금은 데이터베이스나 잠금 값을 암호화하지 않습니다. 임시 파일 정리는 시도하지만 강제 종료나 삭제 실패까지 보장하지 않으며, 외부 저장·공유 사본은 별도로 삭제해야 합니다. 본문에는 이러한 실제 동작을 구분해 안내했습니다.
+
 ## 참고 자료
 
 - [GitHub 공식 정적 사이트 워크플로](https://github.com/actions/starter-workflows/blob/main/pages/static.yml)
@@ -77,3 +98,4 @@ Actions를 사용하지 않으려면 워크플로 파일을 삭제하고 Pages�
 - [Apple App Review Guidelines 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)
 - [App Store Connect 개인정보처리방침 URL 등록](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/)
 - [Obsidian의 요약 중심 개인정보 안내 구성](https://obsidian.md/privacy)
+- [개인정보보호위원회 2026 개인정보 처리방침 작성지침](https://www.privacy.go.kr/front/bbs/bbsView.do?bbsNo=BBSMSTR_000000000049&bbscttNo=20885)
