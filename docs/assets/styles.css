@@ -44,7 +44,7 @@ h1, h2, h3 { line-height: 1.35; }
 .section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .section-label h2 { font-size: 18px; letter-spacing: -.4px; }
 .section-label span { font-size: 12px; color: var(--muted); }
-.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+.app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
 .app-card { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; transition: border-color .18s, background-color .18s; }
 .app-card:hover { color: var(--ink); border-color: #83a28a; background: #f4f7ee; }
 .app-identity { display: flex; align-items: center; gap: 18px; }
@@ -65,6 +65,7 @@ h1, h2, h3 { line-height: 1.35; }
 .policy-hero { padding: 40px 0 42px; border-bottom: 1px solid var(--line); }
 .policy-product { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; font-size: 16px; font-weight: 650; }
 .policy-product .app-icon { width: 42px; height: 42px; border-radius: 11px; }
+.policy-product a { margin-left: auto; color: var(--accent); font-size: 14px; }
 .policy-hero h1 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -1.7px; margin-bottom: 18px; }
 .policy-hero .lead { font-size: 16px; }
 .policy-meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 22px; }
@@ -103,7 +104,7 @@ h1, h2, h3 { line-height: 1.35; }
 
 @media (max-width: 850px) {
   .shell { width: calc(100% - 48px); }
-  .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .header-nav { column-gap: 16px; }
   .policy-layout { grid-template-columns: 174px minmax(0, 1fr); gap: 32px; }
   .contact-strip { align-items: flex-start; flex-direction: column; gap: 12px; }
   .data-list > div { grid-template-columns: 1fr; gap: 5px; }
@@ -123,7 +124,7 @@ h1, h2, h3 { line-height: 1.35; }
   .app-grid { grid-template-columns: 1fr; gap: 16px; }
   .app-card { padding: 26px; }
   .app-description { margin-top: 20px; }
-  .contact-strip { padding: 24px; margin: 28px 0 48px; }
+  .contact-strip { padding: 24px 18px; margin: 28px 0 48px; }
   .site-footer { flex-direction: column; gap: 12px; }
   .policy-hero { padding: 28px 0 30px; }
   .policy-meta { gap: 8px 20px; }
