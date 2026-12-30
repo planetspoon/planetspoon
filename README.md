@@ -1,6 +1,6 @@
 # Planetspoon
 
-생활 계산기, Notezi, 간편메모(SimpleNote), 달빛 마작, 두칸정원의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
+생활 계산기, Notezi, 간편메모(SimpleNote), 달빛 마작, 두칸정원, 물꽃 퍼즐의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
 
 ## 페이지
 
@@ -16,6 +16,8 @@
 | 달빛 마작 · 영어 | https://planetspoon.github.io/planetspoon/mahjong/privacy/en/ | `docs/mahjong/privacy/en/index.html` |
 | 두칸정원 · 한국어 | https://planetspoon.github.io/planetspoon/twocellgarden/privacy/ | `docs/twocellgarden/privacy/index.html` |
 | 두칸정원 · 영어 | https://planetspoon.github.io/planetspoon/twocellgarden/privacy/en/ | `docs/twocellgarden/privacy/en/index.html` |
+| 물꽃 퍼즐 · 한국어 | https://planetspoon.github.io/planetspoon/waterbloom/privacy/ | `docs/waterbloom/privacy/index.html` |
+| 물꽃 퍼즐 · 영어 | https://planetspoon.github.io/planetspoon/waterbloom/privacy/en/ | `docs/waterbloom/privacy/en/index.html` |
 
 운영자명은 Planetspoon, 문의 이메일은 `planetspoon.support@gmail.com`입니다. 스타일과 아이콘은 `docs/assets/`에서 관리합니다. 모든 내부 경로는 상대 경로이므로 사용자 사이트나 프로젝트 사이트에서 별도의 경로 설정 없이 동작합니다.
 
@@ -114,6 +116,10 @@ Actions를 사용하지 않으려면 워크플로 파일을 삭제하고 Pages�
 2026년 12월 31일 두칸정원(Two Cell Garden, `com.planetspoon.twocellgarden`)의 Android와 iOS 구현을 확인했습니다. 각 플랫폼의 Game과 Android GardenState에서 스테이지별 배치, 제외 표시, 남은 시간, 무료 힌트 사용과 완료 기록을 저장합니다. RewardAds와 GardenPanel에서 사용자가 선택한 힌트와 시간 연장에 한해 AdMob을 요청합니다. 설정 화면에서 한국어는 한국어 방침을, 나머지 앱 언어는 영어 방침을 엽니다.
 
 `docs/app-ads.txt`에는 같은 광고 계정의 판매자 정보를 담았습니다. AdMob 인증에는 스토어에 적은 개발자 웹사이트 호스트의 루트에서도 이 파일을 제공해야 합니다. GitHub Pages의 프로젝트 하위 경로만으로는 루트에 게시되지 않습니다.
+
+## 물꽃 퍼즐 정책의 근거
+
+2026년 12월 31일 물꽃 퍼즐(WaterBloom, `com.planetspoon.waterbloom`)의 공용 Pond, Android MainActivity와 데이터 추출 규칙, iOS PlayScreen, 두 앱의 RewardAds를 확인했습니다. 기기에 판, 점수, 꽃 기록과 광고 이어하기 사용 여부를 저장합니다. 시작 시 Google UMP가 동의 상태를 갱신하며 막혔을 때 이용자가 선택해야 보상형 광고를 요청합니다. 게임 내 메뉴에서 한국어는 한국어 방침을, 그 외 언어는 영어 방침을 엽니다.
 
 ## 참고 자료
 
