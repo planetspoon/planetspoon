@@ -1,6 +1,6 @@
 # Planetspoon
 
-생활 계산기, Notezi, 간편메모(SimpleNote), 달빛 마작의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
+생활 계산기, Notezi, 간편메모(SimpleNote), 달빛 마작, 두칸정원의 개인정보처리방침을 제공하는 정적 웹사이트입니다. HTML과 공통 CSS만 사용하므로 패키지 설치나 빌드가 필요하지 않습니다. JavaScript를 사용하지 않으며, 각 정책은 독립된 HTML 페이지로 직접 열 수 있습니다.
 
 ## 페이지
 
@@ -14,6 +14,8 @@
 | 간편메모(SimpleNote) | https://planetspoon.github.io/planetspoon/simplenote/privacy/ | `docs/simplenote/privacy/index.html` |
 | 달빛 마작 · 한국어 | https://planetspoon.github.io/planetspoon/mahjong/privacy/ | `docs/mahjong/privacy/index.html` |
 | 달빛 마작 · 영어 | https://planetspoon.github.io/planetspoon/mahjong/privacy/en/ | `docs/mahjong/privacy/en/index.html` |
+| 두칸정원 · 한국어 | https://planetspoon.github.io/planetspoon/twocellgarden/privacy/ | `docs/twocellgarden/privacy/index.html` |
+| 두칸정원 · 영어 | https://planetspoon.github.io/planetspoon/twocellgarden/privacy/en/ | `docs/twocellgarden/privacy/en/index.html` |
 
 운영자명은 Planetspoon, 문의 이메일은 `planetspoon.support@gmail.com`입니다. 스타일과 아이콘은 `docs/assets/`에서 관리합니다. 모든 내부 경로는 상대 경로이므로 사용자 사이트나 프로젝트 사이트에서 별도의 경로 설정 없이 동작합니다.
 
@@ -106,6 +108,12 @@ Actions를 사용하지 않으려면 워크플로 파일을 삭제하고 Pages�
 | 광고 SDK와 권한 | `android/build.gradle.kts`와 병합된 출시용 매니페스트, `ios/project.yml`, `Info.plist`, 앱과 Google SDK의 `PrivacyInfo.xcprivacy` |
 
 게임의 저장 데이터와 Google이 광고·동의 처리 중 수집하는 정보는 구분합니다. 광고 SDK나 AdMob의 개인정보 보호 메시지, 배포 지역, 추적 권한, 문의 처리 절차가 바뀌면 양쪽 언어의 본문과 스토어 공개 항목을 함께 검토합니다. 공개 전에는 실제 광고 파트너와 국외 처리 조건, 문의 접근 제한과 처리 후 삭제 방식이 안내와 일치하는지도 확인합니다.
+
+## 두칸정원 정책의 근거
+
+2026년 12월 31일 두칸정원(Two Cell Garden, `com.planetspoon.twocellgarden`)의 Android와 iOS 구현을 확인했습니다. 각 플랫폼의 Game과 Android GardenState에서 스테이지별 배치, 제외 표시, 남은 시간, 무료 힌트 사용과 완료 기록을 저장합니다. RewardAds와 GardenPanel에서 사용자가 선택한 힌트와 시간 연장에 한해 AdMob을 요청합니다. 설정 화면에서 한국어는 한국어 방침을, 나머지 앱 언어는 영어 방침을 엽니다.
+
+`docs/app-ads.txt`에는 같은 광고 계정의 판매자 정보를 담았습니다. AdMob 인증에는 스토어에 적은 개발자 웹사이트 호스트의 루트에서도 이 파일을 제공해야 합니다. GitHub Pages의 프로젝트 하위 경로만으로는 루트에 게시되지 않습니다.
 
 ## 참고 자료
 
